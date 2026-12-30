@@ -1,79 +1,41 @@
 %% !BIB TS-program = bibtex
 % !TEX root = main.tex
 
-\RequirePackage[final]{graphicx}
-\documentclass[a4paper,fleqn]{cas-sc}
+%\RequirePackage[final]{graphicx}
+\PassOptionsToPackage{inline}{enumitem}
+\documentclass[a4paper,fleqn,10pt,lineno]{wlpeerj}
 
-%\pagenumbering{arabic}
-%\pagestyle{plain}
 \input{preamble}
 \input{acronyms}
-\input{review-definitions}
-\usepackage[]{lineno}
-\linenumbers
-
-\begin{document}
- \let\WriteBookmarks\relax
-\def\floatpagepagefraction{1}
-\def\textpagefraction{.001}
+%\input{review-definitions}
 
 
-% Short title
-\shorttitle{Flik}    
-
-% Short author
-\shortauthors{L. Rodriguez et al.}  
 
 % Main title of the paper
-\title[mode = title]{Flik: A Back-in-time Debugger for Reinforcement Learning Programs}  
+\title{Exploring the Pertinence of Back-in-time Debuggers for Reinforcement Learning Programs}  
 
-% Title footnote mark
-% eg: \tnotemark[1]
-%\tnotemark[1] 
 
-% Title footnote 1.
-% eg: \tnotetext[1]{Title footnote text}
-%\tnotetext[1]{} 
+\author[1]{Laura {Rodriguez}}%[orcid=0009-0000-9715-0475]
+%\ead{la.rodriguez@uniandes.edu.co}
 
-% First author
-%
-% Options: Use if required
-% eg: \author[1,3]{Author Name}[type=editor,
-%       style=chinese,
-%       auid=000,
-%       bioid=1,
-%       prefix=Sir,
-%       orcid=0000-0000-0000-0000,
-%       facebook=<facebook id>,
-%       twitter=<twitter id>,
-%       linkedin=<linkedin id>,
-%       gplus=<gplus id>]
+\author[1]{Mario {Linares-V\'asquez}}%[orcid=0000-0003-0161-2888]
+%\ead{m.linarev@uniandes.edu.co}
 
-\author[1]{Laura {Rodriguez}}[orcid=0009-0000-9715-0475]
-\ead{la.rodriguez@uniandes.edu.co}
+\author[2]{{Ivana} {Dusparic}}%[orcid=0000-0003-0621-5400]
+%\ead{ivana.dusparic@tcd.ie}
 
-\author[1]{Mario {Linares-V\'asquez}}[orcid=0000-0003-0161-2888]
-\ead{m.linarev@uniandes.edu.co}
-
-\author[2]{{Ivana} {Dusparic}}[orcid=0000-0003-0621-5400]
-\ead{ivana.dusparic@tcd.ie}
-
-\author[1]{{Nicol\'as} {Cardozo}}[orcid=0000-0002-1094-9952]
-\ead{n.cardozo@uniandes.edu.co}
-\cormark[1]
+\author[1]{{Nicol\'as} {Cardozo}}%[orcid=0000-0002-1094-9952]
+%\ead{n.cardozo@uniandes.edu.co}
+\corrauthor[1]{Nicol\'as Cardozo}{n.cardozo@uniandes.edu.co}
 
 % Address/affiliation
-\affiliation[1]{organization={Systems and Computing Engineering Department, Universidad de los Andes}, 
-	city={Bogota}, 
-	country={Colombia}}
+\affil[1]{Systems and Computing Engineering Department, Universidad de los Andes, 
+	{Bogot\'a}, 
+	{Colombia}}
 
-\affiliation[2]{organization={School of Computer Science and Statistics, Trinity College Dublin}, 		city={Dublin}, 
-	country={Ireland}}
-
-
-% Corresponding author text
-\cortext[1]{Corresponding author}
-
+\affil[2]{{School of Computer Science and Statistics, Trinity College Dublin}, 		
+                 {Dublin}, 
+	{Ireland}}
 
 
 % For a title note without a number/mark
@@ -90,23 +52,29 @@ program execution. This problem is particularly challenging for bugs where the p
 without errors, but the execution does not present an appropriate agent behavior.
 %What
 %\textbf{Method:} 
-To address this problem, we propose \flik, a back-in-time debugger for \ac{RL} 
-programs. \flik is a console-based debugger that allows developers to interact with 
-the program during execution, inspect the internal state of the agent, and modify 
-its behavior in real-time. Changes to the agent generate alternative execution paths. Based on such 
-execution path, developers can more easily identify bugs in their programs.
+Back-in-time debuggers posit an interaction with applications that could help \ac{RL} developers 
+analyze their programs. This works explores the usability of back-in-time debuggers for \ac{RL} 
+through \flik, a console-based debugger that allows developers to interact with \ac{RL}
+programs, inspect the internal state of the agent, and modify 
+its behavior at run-time. Changes to the agent generate alternative execution paths. Based on such 
+execution paths, developers can more easily identify bugs in their programs.
 %\textbf{Results:} 
 We evaluate the usability and usefulness of \flik in identifying and helping to solve 
 bugs by means of a user evaluation in which 27 developers interacted and solved bugs in three 
 different \ac{RL}  programs. Our results show a positive response to \flik, highlighting that the 
-debugger is useful in identifying the kinds of bugs that commonly arise in \ac{RL} programs. 
+debugger is useful in identifying the kinds of bugs that commonly appear in \ac{RL} programs. 
 %\textbf{Conclusion:} 
 With the advent of \ac{RL} programs, software engineering and analysis tools are needed to help 
-assure their correct execution. This work presents a back-in-time debugger with functionality to 
+assure their correct execution. This work explores back-in-time debuggers with the functionality to 
 update agents' state during their execution to be able to observe behavioral changes immediately, 
-without having to re-execute the entire agent. The debugger proved useful through a user study 
-confirming the importance of such tools.
+without having to re-execute the entire agent. Such features proved useful in the analysis of \ac{RL} programs, confirming the importance of software engineering tools for agent development.
 \end{abstract}
+
+\begin{document}
+
+\flushbottom
+\maketitle
+\thispagestyle{empty}
 
 % Use if graphical abstract is present
 %\begin{graphicalabstract}
@@ -123,15 +91,13 @@ confirming the importance of such tools.
 
 % Keywords
 % Each keyword is seperated by \sep
-\begin{keywords}
-Debuggers \sep
-Back-in-time \sep 
-Reinforcement Learning \sep 
-Empirical Study
-\end{keywords}
+%\begin{keywords}
+%Debuggers \sep
+%Back-in-time \sep 
+%Reinforcement Learning \sep 
+%Empirical Study
+%\end{keywords}
 
-
-\maketitle              % typeset the header of the contribution
 
 \input{content/intro}
 \input{content/background}
@@ -146,7 +112,7 @@ Empirical Study
 
 %%
 % !TEX root = ../main.tex
-\bibliographystyle{cas-model2-names}
+%\bibliographystyle{cas-model2-names}
 %\biboptions{sort&compress}
 \bibliography{local,bib/general, bib/compsci, bib/learning, bib/strings}
 %\printbibliography

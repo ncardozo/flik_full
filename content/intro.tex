@@ -4,7 +4,7 @@
 \section{Introduction}
 \label{sec:intro}
 
-The behavior of \ac{RL}~\cite{sutton18} agents emerges through the interaction of the agents with 
+The behavior of \ac{RL}~\citep{sutton18} agents emerges through the interaction of the agents with 
 their deployment environment. In such interaction, agents execute action sequences moving 
 between environment states, and collecting information about how pertinent are the actions to the 
 agent's objective, in the form of a scalar reward function. From interactions, agents learn a 
@@ -12,8 +12,8 @@ state-action function defining the optimal agent policy; the actions to take at 
 reach the agent's goal.
 
 %why
-\ac{RL} agents are commonly built based on the Q-learning algorithm~\cite{beakcheol19} (or 
-\ac{DQN}~\cite{fan20} for continuous environments), driving the agent-environment interaction, 
+\ac{RL} agents are commonly built based on the Q-learning algorithm~\citep{beakcheol19} (or 
+\ac{DQN}~\citep{fan20} for continuous environments), driving the agent-environment interaction, 
 and ultimately solving the \ac{MDP} problem describing the learning process for agents as an 
 independent program module. Like in software development processes in other domains, the 
 development of \ac{RL} programs, is prone to (1) errors, (2) unexpected behavior in the application 
@@ -58,9 +58,10 @@ of \ac{RL} agents, making \ac{RL}-based applications more reliable and interpret
 currently a gap in the literature, which we address as the focus of this work.
 
 %what
-To tackle the aforementioned problems, this work develops a back-in-time 
-debugger for the identification of errors or undesired behavior of \ac{RL} agents. The proposed 
-debugger, \flik, is a console-based debugger built on top of PDB~\cite{python-pdb} with features to: 
+Back-in-time debuggers are identified in this work as a posible tool to identify errors or undesired 
+behavior of \ac{RL} agents. To explore the capabilities of back-in-time debuggers we use 
+\flik, a console-based debugger built on top of PDB~\citep{python-pdb} with the base back-in-time 
+features to: 
 \begin{enumerate*}[label=(\arabic*)]
 \item record the history of the execution (both values and execution context) as it steps through the 
 code,
