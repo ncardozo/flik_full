@@ -60,8 +60,8 @@ currently a gap in the literature, which we address as the focus of this work.
 %what
 Back-in-time debuggers are identified in this work as a posible tool to identify errors or undesired 
 behavior of \ac{RL} agents. To explore the capabilities of back-in-time debuggers we use 
-\flik, a console-based debugger built on top of PDB~\citep{python-pdb} with the base back-in-time 
-features to: 
+\flik, a console-based debugger built on top of PDB~\citep{python-pdb} extended with the base 
+back-in-time features to: 
 \begin{enumerate*}[label=(\arabic*)]
 \item record the history of the execution (both values and execution context) as it steps through the 
 code,
@@ -70,7 +70,8 @@ recorded history, and
 \item observe and change the state of the program to generate new execution traces from a particular 
 point in time.
 \end{enumerate*}
-Given these features, developers can analyze the behavior of \ac{RL} programs while they execute. 
+We state that these features are useful for developers to analyze the behavior of \ac{RL} programs 
+while they execute. 
 
 %how
 To debug \ac{RL} programs, developers start from their source code declaring breakpoints to pause 
@@ -79,16 +80,16 @@ sequences. Furthermore, as \flik's runtime stores the values of states and learn
 throughout the execution, developers can modify said values and observe the changes in agent 
 behavior directly, without having to incur the cost of long train-test processes for each possible 
 configuration. With \flik, developers can try a particular agent configuration, go back in the execution, 
-try another configuration and observe if the behavior is appropriate. Such capabilities are useful in 
-pinpointing the root cause of undesired behavior. 
+try another configuration and observe if the new behavior is more appropriate. Such capabilities are 
+useful in pinpointing the root cause of undesired behavior. 
 
-To validate the usefulness in detecting bugs, and the usability of the tool itself, we conducted a user 
-study with a focused group of 27 participants, all having previous Python experience and having 
-taken a graduate course in \ac{RL}. The evaluation of \flik consisted of three tasks representing 
+To validate the usefulness in detecting bugs, and the usability of back-in-time debuggers, we conduct 
+a user study with a focused group of 27 participants, all having previous Python experience and having 
+taken a graduate course in \ac{RL}. The evaluation contains three tasks representing 
 different types of errors that may arise when developing \ac{RL} programs. Each task concerns a 
 different \ac{RL} environment, increasing in complexity and less familiar to participants as the 
 tasks progress, as to reduce possible evaluation bias or learning curve bias. Each of the tasks uses
-a different environment, namely GridWorld, Rooms, and Driving Assistant. Our results show that 
+a different environment, namely Gridworld, Rooms, and Driving Assistant. Our results show that 
 the participants posit \flik as a useful tool to debug and understand the behavior of \ac{RL} agents 
 more deeply. The participants noted that, while usable, there are possible improvements in 
 \flik's interface to improve usability.
