@@ -7,29 +7,29 @@
 This section presents an introduction to \ac{RL}, covering the definition of the main four elements in 
 an \ac{RL} agent, and the main algorithm we focus on for this work, the Q-learning algorithm. 
 Following that, we present the basic definitions of bugs and the debugging process, as background 
-information for the definition of \flik.
+information to determine the relevant features of back-in-time debuggers usable for \ac{RL}.
 
 %%
 \subsection{\acl{RL} Basics}
 \label{sec:rl-background}
 
-\ac{RL}~\cite{sutton18} encompasses different artificial intelligence techniques and algorithms in 
+\ac{RL}~\citep{sutton18} encompasses different artificial intelligence techniques and algorithms in 
 which an agent learns the behavior to reach a goal by specializing its interaction with the 
 environment in which it is deployed.
 \ac{RL} agents learn the state-action function for a given policy through interaction with the 
 environment to discover an optimal solution to reach a goal, through the optimal policy $\pi^*$ (a set 
 of actions to execute at each system state) gathered from the interaction of the agent with the 
-environment. One of the most common algorithms in \ac{RL} is Q-learning~\cite{beakcheol19}, which 
+environment. One of the most common algorithms in \ac{RL} is Q-learning~\citep{beakcheol19}, which 
 uses an off-policy control that separates the deferral policy from the learning policy and updates the 
 action selection using the Bellman optimal equation, and the $\epsilon$-greed policy.  In the definition 
 of the Q-learning algorithm, the environment is composed of a set of states $S$, and a set of actions 
 $A$ the agent can execute. By executing an action $a\in A$ at state $s \in S$, the agent transitions 
 from $s$ to a new state $new\_s \in S$. Additionally, associated with the execution of the action $a$ at 
-state $s$, the agent receives a reward $R(s,a)$. The agent's learning is driven by the choosing of the 
+state $s$, the agent receives a reward $R(s,a)$. The agent's learning is driven by choosing the best
 action to execute, which corresponds to the action that maximizes its total reward. The goal of the 
 agent is to maximize its total reward, achieved by iteratively updating the reward function associated 
 with every state-action pair until converging to the maximum values. \fref{lst:qlearning} presents 
-the base algorithm for Q-learning~\cite{sutton18} in pseudo-code.
+the base algorithm for Q-learning~\citep{sutton18} in pseudo-code.
 
 \begin{python}[
   caption={Pseudo code for the Q-Learning algorithm.}, label={lst:qlearning}]
@@ -39,27 +39,27 @@ the base algorithm for Q-learning~\cite{sutton18} in pseudo-code.
  `\textbf{Require:} Exploration strategy (\eg $\epsilon$-greedy)`
 # Initialize Q-table `$Q(s, a) \gets 0$` for all `$s \in S$, $a \in A$`
 foreach episode:
-   `$s_0$` # Initialize the starting state 
-   foreach time_step in episode:
-      if exploration_step:
-         a = random(`$\epsilon$`) # Choose an action `$a$` using the exploration strategy (e.g., `$\epsilon$`-greedy)
-      else
-         a = `$\arg\max_a Q(s, a)$`  # Choose an action `$a$` based on the current Q-values
-      endif
-        R(s,a), new_s = action(a) # Take action `$a$`, observe reward `$R(s,a)$` and next state new_s
-        #Update Q-value: 
-        `$Q(s, a) \gets Q(s, a) + \alpha \left( R(s,a) + \gamma \max_{a'} Q(s', a')\right)$`
-        s = new_s # Set s `$\leftarrow$` new_s
-    endfor
+  `$s_0$` # Initialize the starting state 
+  foreach time_step in episode:
+     if exploration_step:
+        a = random(`$\epsilon$`) # Choose an action `$a$` using the exploration strategy (`$\epsilon$`-greedy)
+     else
+        a = `$\arg\max_a Q(s, a)$`  # Choose an action `$a$` based on the current Q-values
+     endif
+       R(s,a), new_s = action(a) # Take action `$a$`, observe reward `$R(s,a)$` and next state new_s
+       #Update Q-value: 
+       `$Q(s, a) \gets (1-\alpha)Q(s, a) + \alpha \left( R(s,a) + \gamma \max_{a'} Q(new\_s, a')\right)$`
+       s = new_s # Set s `$\leftarrow$` new_s
+  endfor
 endfor
 \end{python}
 
 \ac{RL} has gained wide popularity in the last couple of years, finding applications in a wide range of 
-domains~\cite{beakcheol19}, particularly in the control of industrial process~\cite{kiumarsi18} 
+domains~\citep{beakcheol19}, particularly in the control of industrial process~\citep{kiumarsi18} 
 (improving the performance of the on-line learning control system or optimizing temperature control 
-and power consumption), computer networks~\cite{alrawi13} (improving adaptability of Wireless 
+and power consumption), computer networks~\citep{alrawi13} (improving adaptability of Wireless 
 Sensor Networks to changing situations and eliminating the need for system redesign), and 
-robotics~\cite{zhang15} (by providing frameworks and toolkits for designing sophisticated behavioral 
+robotics~\citep{zhang15} (by providing frameworks and toolkits for designing sophisticated behavioral 
 aspects). 
 
 
@@ -68,7 +68,7 @@ aspects).
 \label{sec:deb}
 
 A software bug is defined as erroneous behavior observed during a program's execution, which 
-causes the program to crash or produce incorrect results~\cite{zeller09}. Bugs are common in 
+causes the program to crash or produce incorrect results~\citep{zeller09}. Bugs are common in 
 software development, and can be caused by many factors, such as incorrect program logic, 
 incorrect syntax used, or incorrect data. 
 Bugs can be difficult to identify and fix, especially in large and complex programs. One particular 
@@ -76,13 +76,13 @@ type of bug of interest for our work is runtime errors, in which programs compil
 abnormal behavior caused by incorrect program logic. 
 
 Debugging is the process of finding and reducing the number of bugs or defects detected in a 
-program~\cite{hindriks12}. The process of debugging involves identifying and isolating an 
-(execution/behavioral) error and modifying the program to fix the bug~\cite{mccauley08}. 
+program~\citep{hindriks12}. The process of debugging involves identifying and isolating an 
+(execution/behavioral) error and modifying the program to fix the bug~\citep{mccauley08}. 
 There are several principles that guide the debugging 
-process~\cite{telles01,zeller09,spinellis16,agans23}, including tasks to understand the code, identify and reproduce errors, isolate the problem, and fix the problem, 
+process~\citep{telles01,zeller09,spinellis16,agans23}, including tasks to understand the code, identify and reproduce errors, isolate the problem, and fix the problem, 
 all usually supported by automated and tracking tools.
 
-In particular, in this work we will focus on the principle of confirmation~\cite{matloff08,alaboudi20}, 
+In particular, in this work we will focus on the principle of confirmation~\citep{matloff08,alaboudi20}, 
 in which developers state a hypothesis about the expected behavior of the system, and then confirm 
 its veracity. A consequence of this is that whenever the hypothesis 
 about the program behavior is not true, developers must identify the bugs causing the problem, 
@@ -91,7 +91,7 @@ and fix them. Moreover, we focus on the use of debuggers to support the process 
 A classic manual debugging technique is the use of code check-points through printing the values of 
 several variables as the program executes. However, this is not an efficient or scalable way to 
 debug a program. 
-An improvement is the use of traces or logs~\cite{yin20}, in which variables values and 
+An improvement is the use of traces or logs~\citep{yin20}, in which variables values and 
 specific events are recorded into an external log, to then be analyzed after the program execution; 
 however, it requires the complete execution of the system (or until a crashing event 
 occurs), to then analyze  variables and their values for correctness.
@@ -99,7 +99,7 @@ Debuggers can be used as an alternative to post-mortem analysis, allowing develo
 state of programs while they execute, offering control over the execution. Debuggers are essential 
 tools for software development, as they help developers to identify and fix bugs in their programs. 
 There are many types of debuggers, each with its own set of features and capabilities, but usually 
-the main operations offered by debuggers~\cite{matloff08} are:
+the main operations offered by debuggers~\citep{matloff08} are:
 
 \begin{itemize}
     \item Stepping through code: where developers can run the program stepping at each of the 
