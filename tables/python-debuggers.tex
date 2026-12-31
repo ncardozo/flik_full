@@ -1,16 +1,83 @@
+
+
 \resizebox{\columnwidth}{!}{%
-\begin{tabular}{c|lllll}
-\textbf{Features}               & \multicolumn{1}{c}{\textbf{PDB}}                                                         & \multicolumn{1}{c}{\textbf{PuDB}}                                                                               & \multicolumn{1}{c}{\textbf{PyTrace}}                                           & \multicolumn{1}{c}{\textbf{RevPDB}}                                                   & \multicolumn{1}{c}{\textbf{UDB}}                                                                                                          \\ \toprule
-\textbf{Description}            & \begin{tabular}[c]{@{}l@{}}Terminal debugger based\\ on CPython interpreter\end{tabular} & \begin{tabular}[c]{@{}l@{}}UI Debugger that extends\\ PDB debugger\end{tabular}                                 & Post mortem debugger                                                           & \begin{tabular}[c]{@{}l@{}}Terminal debugger based\\ on PyPy interpreter\end{tabular} & \begin{tabular}[c]{@{}l@{}}Not open source.\\ Has functionalities for \\  back in time debugging\\ for pdb.\end{tabular} \\
-\textbf{Stepping}               & It allows stepping                                                                       & It allows stepping                                                                                              & It allows stepping                                                             & It allows stepping                                                                    & It allows stepping                                                                                                                        \\
-\textbf{Breakpoints}            & It allows breakpoints                                                                    & It allows breakpoints                                                                                           & Does not allow breakpoints                                                      &                                                                                       & It allows breakpoints                                                                                                                     \\
-\textbf{Stepping back}          & \begin{tabular}[c]{@{}l@{}}It can be simulated using \\ jumps through time\end{tabular}  & \begin{tabular}[c]{@{}l@{}}It can be simulated restarting\\ the execution and using \\ breakpoints\end{tabular} & It allows stepping back                                                        & It allows stepping back                                                               & It allows stepping back                                                                                                                   \\
-\textbf{Variables modification} & \begin{tabular}[c]{@{}l@{}}It allows variables\\ modification\end{tabular}               & \begin{tabular}[c]{@{}l@{}}It allows variables\\ modification\end{tabular}                                      & \begin{tabular}[c]{@{}l@{}}Doesn't allow variables\\ modification\end{tabular} & \begin{tabular}[c]{@{}l@{}}It allows variables\\ modification\end{tabular}            & \begin{tabular}[c]{@{}l@{}}It allows variables\\ modification\end{tabular}                                                                \\
-\textbf{GUI}                     
-  & Implemented by the IDE
-  & Does have a GUI                                                                                                  
-  & Does have a GUI                                                                   
-  & \begin{tabular}[c]{@{}l@{}}In it's simple form does \\ not have a GUI\end{tabular}     
-  & Does have a GUI                                                                                                                           
-\end{tabular}%
+\begin{tabular}{lp{5cm}ccccc}
+\textbf{Debugger}                                                                     
+& \textbf{Description}            
+& \textbf{Stepping}
+& \textbf{Breakpoints}    
+& \textbf{Stepping back}
+& \textbf{Variables modification}
+& \textbf{GUI} 
+\\ 
+\toprule
+
+\textbf{PDB}
+& Terminal debugger based on CPython interpreter
+&  \faCheckCircle
+&  \faCheckCircle
+& Simulated
+& \faCheckCircle
+& in the IDE
+\\
+
+\textbf{PuDB}
+& UI Debugger that extends PDB debugger
+& \faCheckCircle
+& \faCheckCircle
+& Simulated
+& \faCheckCircle
+& \faTimesCircle
+\\
+
+\textbf{PyTrace}
+& Post mortem debugger     
+& \faCheckCircle
+& \faTimesCircle
+& \faCheckCircle
+& \faTimesCircle
+& \faTimesCircle
+\\
+
+\textbf{RevPDB}                                                      
+& Terminal debugger based on PyPy interpreter
+& \faCheckCircle
+& -
+& \faCheckCircle
+& \faCheckCircle
+& \faTimesCircle
+\\
+
+\textbf{EPDB} 
+& Reverse debugger based on the PyPy interpreter
+& \faCheckCircle
+& \faCheckCircle
+& \faCheckCircle
+& \faTimesCircle
+& \faTimesCircle
+\\
+
+\textbf{UDB}
+& Not open source. Has functionalities for back in time debugging for PDB
+& \faCheckCircle
+& \faCheckCircle
+& \faCheckCircle
+& \faCheckCircle
+& \faTimesCircle
+\\
+ 
+\textbf{\flik}
+& Timetravel debugger built on top of PDB
+& \faCheckCircle
+& \faCheckCircle
+& \faCheckCircle
+& \faCheckCircle
+& \faTimesCircle
+\\
+
+\bottomrule
+\end{tabular}
 }
+
+\endinput
+
