@@ -53,28 +53,28 @@ Also, the claim that concurrency "is not used in RL" (l.428) is incorrect.
 - Success rates: the 55% for Task 3 (l.690) does not match "6 participants did not detect the bug". The paper doesn't describe how "effectively solved" was determined.
 - RQ2: the paper states that it cannot assert the usefulness of Flik's features (l.684-685), yet the discussion claims these features "are used in detecting the bugs by most participants", and the conclusion states "We validate a back-in-time debugger is indeed useful" (l.792).
 
-[📝](f) Fix RL background, e.g.:
+[✅](f) Fix RL background, e.g.:
 - Snippet 1 omits "- Q(s,a)" from the update, while the Q-learning formula is stated correctly at line 550
 - The text says (l.552-553) "gamma*max Q(s',a') is the maximum reward that can be obtained from s'": it is the discounted estimate of the optimal value, not a reward.
 - Saying RL agents are "commonly built" on Q-learning is outdated for deep RL, where policy-gradient and actor-critic methods dominate.
 
 and related work, e.g.:
 
-[📝]- GDB is called a "breakpoint-based source-code compiler" (l.166). GDB is a debugger, not a compiler. Since v7.0 (which dates far back: 2009) GDB has record and backward navigation ("reverse debugging").
+[✅]- GDB is called a "breakpoint-based source-code compiler" (l.166). GDB is a debugger, not a compiler. Since v7.0 (which dates far back: 2009) GDB has record and backward navigation ("reverse debugging").
 
-[📝]- Flow-centric back-in-time debugging [22] is described as "exploring different execution paths" (l.179-181). It is in fact about object flow, i.e. navigating where objects and values came from. Flick lacks precisely such causal navigation.
+[✅]- Flow-centric back-in-time debugging [22] is described as "exploring different execution paths" (l.179-181). It is in fact about object flow, i.e. navigating where objects and values came from. Flick lacks precisely such causal navigation.
 
-[📝]- Reference [20], cited for DeloreanJS, is unrelated (a paper on layer activation in context-oriented programming): it should be PeerJ CS 2023.
+[✅]- Reference [20], cited for DeloreanJS, is unrelated (a paper on layer activation in context-oriented programming): it should be PeerJ CS 2023.
 
-[📝]- The delta with respect to DeloreanJS, beyond the port to Python, is not discussed.
+[✅]- The delta with respect to DeloreanJS, beyond the port to Python, is not discussed.
 
 Missing, back-in-time / reverse debugging:
 
-[📝]- Sabin, "Implementing a reversible debugger for Python", MSc thesis, TU Wien, 2011. A snapshot-plus-replay reversible Python debugger; the most directly related prior work.
+[✅]- Sabin, "Implementing a reversible debugger for Python", MSc thesis, TU Wien, 2011. A snapshot-plus-replay reversible Python debugger; the most directly related prior work.
 
-[📝]- Pothier, Tanter, "Summarized trace indexing and querying for scalable back-in-time debugging", ECOOP 2011. Bounded execution blocks plus partial deterministic replay; addresses the kind of memory limitation discussed in Section 4.2.
+[✅]- Pothier, Tanter, "Summarized trace indexing and querying for scalable back-in-time debugging", ECOOP 2011. Bounded execution blocks plus partial deterministic replay; addresses the kind of memory limitation discussed in Section 4.2.
 
-[📝]- rr (O'Callahan et al., USENIX ATC 2017), Expositor (Khoo, Foster, Hicks, ICSE 2013), Tardis (Barr, Marron, OOPSLA 2014), and the survey by J. Engblom, "A review of reverse debugging" (S4D 2012).
+[✅]- rr (O'Callahan et al., USENIX ATC 2017), Expositor (Khoo, Foster, Hicks, ICSE 2013), Tardis (Barr, Marron, OOPSLA 2014), and the survey by J. Engblom, "A review of reverse debugging" (S4D 2012).
 
 [📝]- Causal / "why" navigation: the Whyline (Ko, Myers, ICSE 2008). The paper already cites TOD [29], Lienhard et al. [23], and QueryPoint [26], but does not use their causal-navigation capabilities as a point of comparison.
 
@@ -82,9 +82,9 @@ Details:
 
 [📝]- several typos - apply spellchecker and double check names (eg. Smalltalk, not SmallTalk)
 
-[📝]- "accesible" (l.44) should be "inaccessible" (misspelled + incorrect)
+[✅]- "accesible" (l.44) should be "inaccessible" (misspelled + incorrect)
 
-[📝]- Table 1:
+[✅]- Table 1:
 - content could be more visual (eg. "it allows..." as a tick, "doesn't allow" as a cross)
 - should show Flick for comparison
 - contradicts text about PDB an PuDB modifying variables
